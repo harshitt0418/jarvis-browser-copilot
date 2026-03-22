@@ -4,7 +4,27 @@ A powerful Chrome Extension (Manifest V3) that lets you control your browser, an
 
 > Add your free Groq and Gemini keys in code before packaging if you want AI features enabled by default.
 
+![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)
+![Voice Commands](https://img.shields.io/badge/Voice%20Commands-Web%20Speech-111827?style=for-the-badge)
+![AI](https://img.shields.io/badge/AI-Groq%20%2B%20Gemini-0F172A?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Active%20Project-16A34A?style=for-the-badge)
+
 ---
+
+## Preview
+
+![Jarvis popup preview](./assets/jarvis-popup-preview.svg)
+
+![Highlight and Ask preview](./assets/jarvis-highlight-ask-preview.svg)
+
+---
+
+## Why This Project
+
+- Control the browser with natural voice and typed commands
+- Ask AI about the current page or a highlighted passage
+- Run fast page insights without heavy local models
+- Research all open tabs from one compact workflow
 
 ## ✨ Features
 
@@ -60,6 +80,13 @@ A powerful Chrome Extension (Manifest V3) that lets you control your browser, an
 5. Pin the extension to your toolbar
 6. Open any webpage and click the Jarvis icon (or press `Alt + J`)
 
+## Quick Start For AI
+
+1. Open [background.js](./background.js)
+2. Paste your free Groq key into `JARVIS_DEFAULT_GROQ_KEY`
+3. Paste your free Gemini key into `JARVIS_DEFAULT_GEMINI_KEY`
+4. Reload the extension in `chrome://extensions`
+
 ---
 
 ## 💬 Usage Examples
@@ -100,7 +127,7 @@ A powerful Chrome Extension (Manifest V3) that lets you control your browser, an
 
 ## 🔑 AI Keys
 
-AI features use free-tier providers. Add your own keys in [background.js](c:\Users\Harshit Mittal\Desktop\Jarvis Browser copilot\background.js) before packaging, or set them from your own build flow:
+AI features use free-tier providers. Add your own keys in [background.js](./background.js) before packaging, or set them from your own build flow:
 
 - **Groq** (primary): Free at [console.groq.com](https://console.groq.com) — 14,400 req/day
 - **Gemini** (fallback): Free at [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
@@ -113,6 +140,15 @@ AI features use free-tier providers. Add your own keys in [background.js](c:\Use
 - Single-pass content extraction per page
 - AI calls only when explicitly triggered
 - Minimal DOM footprint for injected UI elements
+
+---
+
+## Roadmap
+
+- Better per-site media controls for iframe-heavy players
+- Optional export for research summaries
+- More site-specific context suggestions
+- Lightweight onboarding screen for API key setup
 
 ---
 

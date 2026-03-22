@@ -1,0 +1,56 @@
+<svg width="1280" height="840" viewBox="0 0 1280 840" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="80" x2="1120" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="338" y1="152" x2="918" y2="710" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#22C55E"/>
+    </linearGradient>
+    <filter id="shadow" x="250" y="80" width="780" height="690" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="840" rx="32" fill="url(#bg)"/>
+  <circle cx="190" cy="120" r="180" fill="#4338CA" fill-opacity="0.16"/>
+  <circle cx="1090" cy="710" r="220" fill="#0EA5E9" fill-opacity="0.12"/>
+  <g filter="url(#shadow)">
+    <rect x="310" y="110" width="660" height="620" rx="28" fill="#0B1120" fill-opacity="0.92" stroke="#334155"/>
+  </g>
+  <rect x="338" y="142" width="604" height="84" rx="20" fill="#111827" stroke="#475569"/>
+  <circle cx="382" cy="184" r="20" fill="#4F46E5"/>
+  <path d="M382 173C387.523 173 392 177.477 392 183V186C392 191.523 387.523 196 382 196C376.477 196 372 191.523 372 186V183C372 177.477 376.477 173 382 173Z" fill="white"/>
+  <path d="M376 199C376 202.314 378.686 205 382 205C385.314 205 388 202.314 388 199" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="416" y="190" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">Jarvis Browser Copilot</text>
+  <text x="416" y="220" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="16">Voice commands, AI chat, insights, and research in one popup</text>
+
+  <rect x="338" y="252" width="286" height="148" rx="18" fill="#111827" stroke="#1E293B"/>
+  <text x="362" y="286" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">Voice Commands</text>
+  <rect x="362" y="308" width="238" height="46" rx="12" fill="#4F46E5"/>
+  <text x="431" y="337" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Start Listening</text>
+  <text x="362" y="378" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="15">Try: “summarize page”, “open github”, “play”</text>
+
+  <rect x="656" y="252" width="286" height="148" rx="18" fill="#111827" stroke="#1E293B"/>
+  <text x="680" y="286" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">Page Insights</text>
+  <text x="680" y="328" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="16">Reading time: 6.4 min</text>
+  <text x="680" y="356" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="16">Words: 1,284</text>
+  <text x="680" y="384" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="15">Topics: AI, Browser, Voice, Research</text>
+
+  <rect x="338" y="430" width="604" height="262" rx="18" fill="#111827" stroke="#1E293B"/>
+  <text x="362" y="464" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">Jarvis Assistant</text>
+  <rect x="362" y="488" width="148" height="34" rx="17" fill="#1E293B"/>
+  <text x="395" y="510" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Summarize Page</text>
+  <rect x="522" y="488" width="132" height="34" rx="17" fill="#1E293B"/>
+  <text x="557" y="510" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Explain Page</text>
+  <rect x="666" y="488" width="126" height="34" rx="17" fill="#1E293B"/>
+  <text x="700" y="510" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Extract Notes</text>
+  <rect x="362" y="546" width="548" height="82" rx="14" fill="#0F172A" stroke="#334155"/>
+  <text x="384" y="578" fill="#A5B4FC" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Jarvis</text>
+  <text x="384" y="606" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="16">This page explains a browser assistant that combines voice commands,</text>
+  <text x="384" y="630" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="16">AI chat, page insights, and multi-tab research workflows.</text>
+  <rect x="362" y="646" width="430" height="28" rx="14" fill="#0F172A"/>
+  <text x="384" y="665" fill="#64748B" font-family="Segoe UI, Arial, sans-serif" font-size="15">Ask about this page...</text>
+  <rect x="808" y="640" width="102" height="40" rx="12" fill="url(#accent)"/>
+  <text x="842" y="665" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Send</text>
+</svg>

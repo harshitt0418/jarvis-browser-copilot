@@ -1,0 +1,43 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg2" x1="80" y1="40" x2="1180" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="btn" x1="738" y1="238" x2="847" y2="238" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#4F46E5"/>
+    </linearGradient>
+    <filter id="shadow2" x="678" y="226" width="210" height="82" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#312E81" flood-opacity="0.24"/>
+    </filter>
+    <filter id="shadow3" x="580" y="260" width="420" height="260" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#0F172A" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg2)"/>
+  <rect x="116" y="78" width="1048" height="564" rx="28" fill="white" stroke="#CBD5E1"/>
+  <text x="172" y="152" fill="#0F172A" font-family="Georgia, Segoe UI, serif" font-size="34" font-weight="700">Selected passage on a web page</text>
+  <text x="172" y="200" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="22">Jarvis can answer questions about highlighted text using only the passage</text>
+  <rect x="166" y="254" width="530" height="172" rx="18" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="194" y="300" fill="#312E81" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Highlighted text</text>
+  <text x="194" y="342" fill="#4338CA" font-family="Segoe UI, Arial, sans-serif" font-size="18">“Jarvis answers using only your selected text as context,”</text>
+  <text x="194" y="372" fill="#4338CA" font-family="Segoe UI, Arial, sans-serif" font-size="18">which keeps responses focused, grounded, and accurate.</text>
+  <text x="194" y="402" fill="#4338CA" font-family="Segoe UI, Arial, sans-serif" font-size="18">This is ideal for articles, docs, and educational pages.</text>
+  <g filter="url(#shadow2)">
+    <rect x="706" y="238" width="154" height="42" rx="21" fill="url(#btn)"/>
+  </g>
+  <text x="742" y="265" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Ask Jarvis ✦</text>
+  <g filter="url(#shadow3)">
+    <rect x="608" y="292" width="364" height="196" rx="18" fill="#0F172A" fill-opacity="0.96" stroke="#6366F1" stroke-opacity="0.35"/>
+  </g>
+  <text x="636" y="328" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="14">“Jarvis answers using only your selected text...”</text>
+  <rect x="636" y="348" width="252" height="38" rx="10" fill="#111827" stroke="#334155"/>
+  <text x="652" y="373" fill="#64748B" font-family="Segoe UI, Arial, sans-serif" font-size="15">Ask anything…</text>
+  <rect x="898" y="348" width="46" height="38" rx="10" fill="#6366F1"/>
+  <text x="910" y="373" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Ask</text>
+  <rect x="636" y="402" width="280" height="56" rx="12" fill="#111827"/>
+  <text x="652" y="428" fill="#A5B4FC" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Jarvis</text>
+  <text x="652" y="450" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="15">The passage says answers are limited to the selected</text>
+  <text x="652" y="470" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="15">text, which keeps responses grounded and concise.</text>
+</svg>
