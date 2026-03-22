@@ -1,0 +1,1 @@
+// Offscreen document — no longer used (wake-word feature removed).

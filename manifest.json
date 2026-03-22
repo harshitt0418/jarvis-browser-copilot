@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Jarvis Browser Copilot",
+  "description": "Control your browser and analyze webpages using commands or voice.",
+  "version": "0.1.0",
+  "permissions": ["tabs", "scripting", "activeTab", "storage", "bookmarks", "sessions", "tts"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["page-insights.js", "commands.js", "ui.js", "commandPalette.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Jarvis Browser Copilot",
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+J",
+        "windows": "Alt+J",
+        "mac": "Alt+J",
+        "linux": "Alt+J"
+      },
+      "description": "Open Jarvis Browser Copilot"
+    },
+    "open-command-palette": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+J"
+      },
+      "description": "Open Jarvis command palette"
+    }
+  }
+}

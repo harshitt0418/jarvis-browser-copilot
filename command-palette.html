@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jarvis Command Palette</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" />
+    <link rel="stylesheet" href="./ui-theme.css" />
+  </head>
+  <body class="jarvis-root-bg min-h-screen grid place-items-center p-6">
+    <main class="jarvis-panel jarvis-fade-in w-full max-w-2xl p-4">
+      <header class="flex items-center justify-between mb-3">
+        <h1 class="text-base font-semibold tracking-tight">Command Palette</h1>
+        <span class="jarvis-chip">Ctrl + Shift + J</span>
+      </header>
+
+      <div class="jarvis-card-soft rounded-xl p-3 mb-3">
+        <input class="jarvis-input w-full text-sm" type="text" placeholder="Type a command or search..." />
+      </div>
+
+      <ul class="space-y-2">
+        <li class="jarvis-card p-3 flex items-center justify-between transition transform hover:scale-[1.01]">
+          <div>
+            <p class="text-sm font-medium">open github</p>
+            <p class="text-xs text-slate-400">Open GitHub in a new tab</p>
+          </div>
+          <kbd class="text-xs text-slate-400">Enter</kbd>
+        </li>
+        <li class="jarvis-card p-3 flex items-center justify-between transition transform hover:scale-[1.01]">
+          <div>
+            <p class="text-sm font-medium">search AI tools</p>
+            <p class="text-xs text-slate-400">Search the web instantly</p>
+          </div>
+          <kbd class="text-xs text-slate-400">Enter</kbd>
+        </li>
+        <li class="jarvis-card p-3 flex items-center justify-between transition transform hover:scale-[1.01]">
+          <div>
+            <p class="text-sm font-medium">summarize page</p>
+            <p class="text-xs text-slate-400">Generate compact page summary</p>
+          </div>
+          <kbd class="text-xs text-slate-400">Enter</kbd>
+        </li>
+      </ul>
+
+      <footer class="mt-4 text-xs text-slate-400 flex items-center justify-between">
+        <span>Arrow keys to navigate</span>
+        <span>Esc to close</span>
+      </footer>
+    </main>
+  </body>
+</html>

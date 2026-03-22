@@ -1,0 +1,120 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jarvis Browser Copilot</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" />
+    <link rel="stylesheet" href="./ui-theme.css" />
+  </head>
+  <body class="jarvis-root-bg text-white antialiased">
+    <main class="w-[400px] min-h-[620px] p-3">
+      <div class="jarvis-panel jarvis-fade-in p-3 space-y-2.5">
+        <header class="flex items-start justify-between">
+          <div>
+            <h1 class="text-base font-semibold tracking-tight">Jarvis Browser Copilot</h1>
+            <p class="text-xs text-slate-400 mt-1">Command, analyze, and chat with the current page.</p>
+          </div>
+          <span class="jarvis-chip">Productivity</span>
+        </header>
+
+        <section class="jarvis-card p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-semibold uppercase tracking-wide text-slate-300">Voice Commands</h2>
+            <span class="text-[11px] text-slate-400">Web Speech API</span>
+          </div>
+
+          <button
+            id="jarvis-mic-button"
+            class="jarvis-accent-btn w-full text-sm font-medium py-2.5 px-3 rounded-lg transition"
+            type="button"
+            aria-pressed="false"
+          >
+            Start Voice Command
+          </button>
+
+          <div id="jarvis-status" class="text-xs text-slate-300">Press the button and speak a command.</div>
+          <div id="jarvis-transcript" class="jarvis-card-soft text-xs text-slate-300 p-2 rounded-lg min-h-[36px]">Example: open youtube</div>
+
+          <details class="group">
+            <summary class="cursor-pointer list-none flex items-center gap-1.5 text-[11px] text-slate-500 hover:text-slate-300 select-none">
+              <span class="group-open:rotate-90 inline-block transition-transform duration-150">&#9654;</span>
+              Show available commands
+            </summary>
+            <div class="mt-2 text-[11px] text-slate-400 space-y-0.5 pl-3 border-l border-slate-700">
+              <p><span class="text-slate-300 font-medium">Sites:</span> open youtube &middot; open gmail &middot; open github</p>
+              <p><span class="text-slate-300 font-medium">Search / Tabs:</span> search AI tools &middot; new tab &middot; next tab &middot; close tab &middot; reopen tab</p>
+              <p><span class="text-slate-300 font-medium">Navigate:</span> go back &middot; go forward &middot; refresh &middot; scroll down &middot; zoom in</p>
+              <p><span class="text-slate-300 font-medium">Page:</span> bookmark this &middot; copy url &middot; fullscreen &middot; find on page &middot; mute tab</p>
+              <p><span class="text-slate-300 font-medium">Media:</span> play &middot; pause &middot; mute video &middot; next video</p>
+              <p><span class="text-slate-300 font-medium">Analyze:</span> summarize page &middot; extract topics &middot; extract notes</p>
+            </div>
+          </details>
+</section>
+
+        <section class="jarvis-card p-2.5 space-y-1.5" aria-live="polite">
+          <h2 class="text-xs font-semibold uppercase tracking-wide text-slate-300">Page Insights</h2>
+          <div id="jarvis-metrics-list" class="space-y-1.5"></div>
+          <div id="jarvis-topics" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </section>
+
+        <section class="jarvis-card p-2.5 space-y-1.5" aria-live="polite">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-semibold uppercase tracking-wide text-slate-300">Context Suggestions</h2>
+            <span id="jarvis-page-context" class="text-[11px] text-slate-400">general</span>
+          </div>
+          <div id="jarvis-context-suggestions" class="flex flex-wrap gap-2"></div>
+          <div id="jarvis-command-output" class="hidden jarvis-card-soft rounded-lg p-2.5 space-y-1">
+            <div class="flex items-center justify-between">
+              <span id="jarvis-command-output-label" class="text-[10px] uppercase tracking-wide text-slate-500">Result</span>
+              <button id="jarvis-command-output-close" class="text-slate-500 hover:text-slate-300 text-xs leading-none" type="button" aria-label="Close">&times;</button>
+            </div>
+            <p id="jarvis-command-output-text" class="text-xs text-slate-200 leading-relaxed whitespace-pre-wrap"></p>
+          </div>
+        </section>
+
+        <section class="jarvis-card p-3 space-y-2" aria-live="polite">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-semibold uppercase tracking-wide text-slate-300">Multi-Tab Research</h2>
+          </div>
+          <button id="jarvis-analyze-tabs-btn" class="jarvis-accent-btn w-full text-sm font-medium py-2 px-3 rounded-lg" type="button">
+            Analyze Open Tabs
+          </button>
+          <div id="jarvis-research-output" class="space-y-2 text-xs text-slate-200">
+            <span class="text-slate-400">Run research to generate a combined summary.</span>
+          </div>
+        </section>
+
+        <!-- Jarvis Assistant section begins below -->
+        <section class="jarvis-card p-0 overflow-hidden" aria-live="polite">
+          <header class="px-3 py-2.5 border-b border-slate-700/70 flex items-center justify-between">
+            <h2 class="text-sm font-semibold tracking-tight">Jarvis Assistant</h2>
+            <span class="text-[11px] text-slate-400">AI-powered</span>
+          </header>
+
+          <div class="px-2 py-2 border-b border-slate-700/60 flex flex-wrap gap-2 bg-slate-800/45">
+            <button class="jarvis-quick-btn" data-chat-action="summarize">Summarize Page</button>
+            <button class="jarvis-quick-btn" data-chat-action="explain">Explain Page</button>
+            <button class="jarvis-quick-btn" data-chat-action="notes">Extract Notes</button>
+          </div>
+
+          <div id="jarvis-chat-messages" class="max-h-[180px] overflow-y-auto p-3 flex flex-col gap-2"></div>
+
+          <form id="jarvis-chat-form" class="p-2.5 border-t border-slate-700/70 flex items-center gap-2 bg-slate-900/40">
+            <input
+              id="jarvis-chat-input"
+              class="jarvis-input flex-1"
+              type="text"
+              placeholder="Ask about this page..."
+              autocomplete="off"
+            />
+            <button id="jarvis-chat-send" class="jarvis-accent-btn text-xs font-semibold px-3 py-2 rounded-lg" type="submit">Send</button>
+          </form>
+        </section>
+
+      </div>
+    </main>
+
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>

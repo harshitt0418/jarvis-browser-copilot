@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to Jarvis Browser Copilot</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" />
+    <style>
+      body { background: #0f1117; color: #f1f5f9; font-family: system-ui, sans-serif; }
+      .card { background: #1e2130; border: 1px solid #2d3148; border-radius: 12px; }
+      .btn-primary { background: linear-gradient(135deg,#6366f1,#8b5cf6); color:#fff; border:none; border-radius:8px; padding:12px 28px; font-size:15px; font-weight:600; cursor:pointer; transition:opacity .2s; }
+      .btn-primary:hover { opacity:.88; }
+      .btn-secondary { background:#2d3148; color:#cbd5e1; border:none; border-radius:8px; padding:10px 22px; font-size:13px; font-weight:500; cursor:pointer; transition:background .2s; }
+      .btn-secondary:hover { background:#374063; }
+      .step { display:flex; gap:14px; align-items:flex-start; }
+      .step-num { background:#6366f1; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; flex-shrink:0; margin-top:2px; }
+      .badge { display:inline-block; background:#1e3a5f; color:#93c5fd; border-radius:6px; padding:2px 8px; font-size:12px; font-weight:600; }
+      #status { min-height:22px; font-size:13px; font-weight:500; }
+      .success { color:#4ade80; }
+      .error   { color:#f87171; }
+      .info    { color:#94a3b8; }
+    </style>
+  </head>
+  <body class="min-h-screen flex items-center justify-center p-6">
+    <div style="max-width:560px; width:100%;">
+
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <div style="font-size:48px; margin-bottom:12px;">🤖</div>
+        <h1 style="font-size:26px; font-weight:700; margin-bottom:6px;">Welcome to Jarvis Browser Copilot</h1>
+        <p style="color:#94a3b8; font-size:14px;">Full browser control with voice — let's get your microphone ready.</p>
+      </div>
+
+      <!-- Mic Permission Card -->
+      <div class="card p-6 mb-5">
+        <h2 style="font-size:16px; font-weight:600; margin-bottom:4px;">🎤 Step 1 — Allow Microphone</h2>
+        <p style="color:#94a3b8; font-size:13px; margin-bottom:16px;">
+          Jarvis needs microphone access to understand your voice commands.
+          Click the button below — Chrome will ask you to allow the mic once.
+        </p>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <button class="btn-primary" id="grant-mic-btn" onclick="requestMic()">
+            Allow Microphone
+          </button>
+          <div id="status" class="info">Click to grant permission.</div>
+        </div>
+      </div>
+
+      <!-- Voice Commands Card -->
+      <div class="card p-5 mb-5">
+        <h2 style="font-size:15px; font-weight:600; margin-bottom:10px;">📋 What you can say</h2>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:12px; color:#cbd5e1;">
+          <div><span class="badge">Sites</span> "open youtube"</div>
+          <div><span class="badge">Search</span> "search AI news"</div>
+          <div><span class="badge">Tabs</span> "new tab", "next tab"</div>
+          <div><span class="badge">Navigate</span> "go back", "refresh"</div>
+          <div><span class="badge">Scroll</span> "scroll down", "go to top"</div>
+          <div><span class="badge">Zoom</span> "zoom in", "reset zoom"</div>
+          <div><span class="badge">Page</span> "bookmark this", "copy url"</div>
+          <div><span class="badge">Media</span> "play", "pause", "mute video"</div>
+          <div><span class="badge">Browser</span> "open history", "downloads"</div>
+          <div><span class="badge">AI</span> "summarize page", "extract notes"</div>
+        </div>
+      </div>
+
+      <!-- Done -->
+      <div style="text-align:center;">
+        <button class="btn-secondary" onclick="window.close()">All done — close this tab</button>
+      </div>
+    </div>
+
+    <script>
+      // Check if wake word is already enabled
+      chrome.storage.local.get(['jarvisMicGranted'], (data) => {
+          document.getElementById('status').textContent = '✅ Microphone already allowed!';
+          document.getElementById('status').className = 'success';
+          document.getElementById('grant-mic-btn').textContent = 'Allowed ✓';
+          document.getElementById('grant-mic-btn').disabled = true;
+          document.getElementById('grant-mic-btn').style.opacity = '0.6';
+      });
+
+      async function requestMic() {
+        const btn = document.getElementById('grant-mic-btn');
+        const status = document.getElementById('status');
+        btn.textContent = 'Requesting...';
+        btn.disabled = true;
+        status.textContent = 'Waiting for your permission...';
+        status.className = 'info';
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          // Stop tracks immediately — we only needed the permission prompt.
+          stream.getTracks().forEach(t => t.stop());
+          chrome.storage.local.set({ jarvisMicGranted: true });
+          btn.textContent = 'Allowed ✓';
+          btn.style.background = '#14532d';
+          status.textContent = '✅ Microphone access granted!';
+          status.className = 'success';
+        } catch (err) {
+          btn.textContent = 'Allow Microphone';
+          btn.disabled = false;
+          if (err.name === 'NotAllowedError') {
+            status.textContent = '❌ Denied. Click the 🔒 icon in the address bar and allow mic.';
+          } else {
+            status.textContent = `❌ Error: ${err.message}`;
+          }
+          status.className = 'error';
+        }
+      }
+
+    </script>
+  </body>
+</html>

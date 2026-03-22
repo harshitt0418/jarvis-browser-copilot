@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jarvis Insights Panel</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" />
+    <link rel="stylesheet" href="./ui-theme.css" />
+  </head>
+  <body class="jarvis-root-bg min-h-screen p-6 text-white">
+    <main class="jarvis-panel jarvis-fade-in mx-auto w-full max-w-3xl p-5 space-y-4">
+      <header class="flex items-center justify-between">
+        <div>
+          <h1 class="text-lg font-semibold tracking-tight">Page Insights</h1>
+          <p class="text-sm text-slate-400">Quick page understanding for faster decisions.</p>
+        </div>
+        <button class="jarvis-accent-btn px-3 py-2 rounded-lg text-sm font-medium">Refresh</button>
+      </header>
+
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <article class="jarvis-card p-4">
+          <p class="text-xs uppercase tracking-wide text-slate-400">Reading Time</p>
+          <p class="text-2xl font-semibold mt-2">6.4 <span class="text-sm text-slate-400">min</span></p>
+        </article>
+        <article class="jarvis-card p-4">
+          <p class="text-xs uppercase tracking-wide text-slate-400">Word Count</p>
+          <p class="text-2xl font-semibold mt-2">1,281</p>
+        </article>
+        <article class="jarvis-card p-4">
+          <p class="text-xs uppercase tracking-wide text-slate-400">Detected Topics</p>
+          <p class="text-2xl font-semibold mt-2">5</p>
+        </article>
+      </section>
+
+      <section class="jarvis-card p-4">
+        <h2 class="text-sm font-semibold mb-3">Top Topics</h2>
+        <div class="flex flex-wrap gap-2">
+          <span class="topic-chip">automation</span>
+          <span class="topic-chip">extensions</span>
+          <span class="topic-chip">productivity</span>
+          <span class="topic-chip">speech</span>
+          <span class="topic-chip">summarization</span>
+        </div>
+      </section>
+
+      <section class="jarvis-card p-4">
+        <h2 class="text-sm font-semibold mb-2">Insight Summary</h2>
+        <p class="text-sm text-slate-300 leading-6">
+          This page is likely a developer-oriented article focused on browser automation and productivity tooling.
+          It contains medium reading depth with repeated technical terms that indicate practical implementation guidance.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
