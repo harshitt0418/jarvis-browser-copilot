@@ -203,7 +203,10 @@
     { commandText: "open weather", subtitle: "Open Weather.com" },
     { commandText: "open google maps", subtitle: "Open Google Maps" },
     { commandText: "open google translate", subtitle: "Open Google Translate" },
-    { commandText: "open remove bg", subtitle: "Open Remove.bg" }
+    { commandText: "open remove bg", subtitle: "Open Remove.bg" },
+
+    // --- Wikipedia ---
+      { commandText: "open wikipedia", subtitle: "Open Wikipedia" } 
   ];
 
   const CONTEXT_COMMANDS = {

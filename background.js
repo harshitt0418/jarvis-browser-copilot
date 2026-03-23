@@ -155,6 +155,9 @@ const STATIC_COMMAND_MAP = {
   "open google translate": { type: "OPEN_WEBSITE", url: "https://translate.google.com" },
   "open remove bg": { type: "OPEN_WEBSITE", url: "https://www.remove.bg" },
 
+  // --- Wikipedia ---
+  "open wikipedia": { type: "OPEN_WEBSITE", url: "https://www.wikipedia.org" },
+
   // -----------------------------------------------------------------------
   // Speech recognition aliases
   // These handle how voice recognition commonly transcribes site names that
